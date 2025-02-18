@@ -1,3 +1,5 @@
+# CS182: Introduction to Machine Learning – ShanghaiTech University 
+
 📌 **Course Overview**  
 This repository contains coursework, projects, and notes for **CS182: Introduction to Machine Learning** at **ShanghaiTech University**. The course provides a broad introduction to both theoretical and practical aspects of machine learning, covering **supervised learning, unsupervised learning, statistical learning, and optimization techniques**. Through mathematical foundations, algorithm implementation, and Python-based hands-on exercises, students develop a solid understanding of **machine learning models and their applications**.  
 
