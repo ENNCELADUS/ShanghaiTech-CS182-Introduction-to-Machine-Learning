@@ -18,20 +18,57 @@ Suppose we have two random variables, $A$ and $B$, where $A$ takes on values $a_
     no & no & 0.4 \\
     no & yes & 0.1
     \end{tabular} \\
-    1. What is the $P($GoodSleep $=$ yes | Exercise $=$ yes $)$? \\
-    2. Why doesn't $P($GoodSleep $=$ yes, Exercise $=$ yes $)=P($ GoodSleep $=$ yes $)$. $P($ Exercise $=$ yes $)$? \\
-    3. The student merges her activity tracker data with her food logs and finds that the $P($Eatwell $=$ yes | Exercise $=$ yes, GoodSleep $=$ yes $)$ is 0.25. What is the probability of all three happening on the same day? ~\defpoints{3}
+    1. What is the $P($GoodSleep $=$ yes $|$ Exercise $=$ yes $)$? \\
+    2. Why doesn't $P($GoodSleep $=$ yes, Exercise $=$ yes $)=P($ GoodSleep $=$ yes $)\cdot P($ Exercise $=$ yes $)$? \\
+    3. The student merges her activity tracker data with her food logs and finds that the $P($Eatwell $=$ yes $|$ Exercise $=$ yes, GoodSleep $=$ yes $)$ is 0.25. What is the probability of all three happening on the same day? ~\defpoints{3}
 
     \item[(d)] What is the expectation of $X$ where $X$ is a single roll of a fair 6-sided die $(S=$ $\{1,2,3,4,5,6\})$? What is the variance of $X$? ~\defpoints{3}
 
     \item[(e)] Imagine that we had a new die where the sides were $S=\{3,4,5,6,7,8\}$. How do the expectation and the variance compare to our original dice? ~\defpoints{3}
 \end{itemize}
 
-\textcolor{blue}{Solution} \\
+\textcolor{blue}{Solution}
 
+\begin{enumerate}[(a)]
+    \item 
+    1. $P(a_1, b_2) = 0$ (by definition of disjoint events)
+    
+    2. Since $P(a_1) = P(a_1, b_1) + P(a_1, b_2)$ and $P(a_1, b_2) = 0$:
+       $P(a_1, b_1) = P(a_1) = 0.5$
+    
+    3. $P(a_1 | b_2) = \frac{P(a_1, b_2)}{P(b_2)} = \frac{0}{0.5} = 0$
 
+    \item 
+    1. $P(a_1, b_2) = P(a_1) \cdot P(b_2) = 0.5 \cdot 0.5 = 0.25$
+    
+    2. $P(a_1, b_1) = P(a_1) \cdot P(b_1) = 0.5 \cdot 0.5 = 0.25$
+    
+    3. $P(a_1 | b_2) = \frac{P(a_1, b_2)}{P(b_2)} = \frac{0.25}{0.5} = 0.5$
 
+    \item 
+    1. $P(\text{GoodSleep} = \text{yes} | \text{Exercise} = \text{yes}) = \frac{P(\text{Exercise} = \text{yes}, \text{GoodSleep} = \text{yes})}{P(\text{Exercise} = \text{yes})} = \frac{0.3}{0.3 + 0.2} = \frac{0.3}{0.5} = 0.6$
+    
+    2. Because exercise and good sleep are not independent. We can verify:
+       \[P(\text{GoodSleep} = \text{yes}) = 0.3 + 0.1 = 0.4\]
+       \[P(\text{Exercise} = \text{yes}) = 0.3 + 0.2 = 0.5\]
+       \[P(\text{GoodSleep} = \text{yes}) \cdot P(\text{Exercise} = \text{yes}) = 0.4 \cdot 0.5 = 0.2 \neq 0.3 = P(\text{GoodSleep} = \text{yes}, \text{Exercise} = \text{yes})\]
+    
+    3. Using the conditional probability formula:
+       $P(\text{Eatwell} = \text{yes}, \text{Exercise} = \text{yes}, \text{GoodSleep} = \text{yes}) = P(\text{Eatwell} = \text{yes} | \text{Exercise} = \text{yes}, \text{GoodSleep} = \text{yes}) \cdot P(\text{Exercise} = \text{yes}, \text{GoodSleep} = \text{yes}) = 0.25 \cdot 0.3 = 0.075$
 
+    \item 
+    Expectation: $E[X] = \frac{1+2+3+4+5+6}{6} = \frac{21}{6} = 3.5$
+    
+    Variance: $\text{Var}(X) = E[X^2] - (E[X])^2 = \frac{1^2+2^2+3^2+4^2+5^2+6^2}{6} - (3.5)^2 = \frac{35}{12}$
 
+    \item 
+    This die is equivalent to adding 2 to each outcome of the original die.
+    
+    For a random variable $Y = X + 2$ where $X$ is the original die:
+    
+    Expectation: $E[Y] = E[X + 2] = E[X] + 2 = 3.5 + 2 = 5.5$
+    
+    Variance: $\text{Var}(Y) = \text{Var}(X + 2) = \text{Var}(X) = \frac{35}{12}$
+\end{enumerate}
 
 \newpage

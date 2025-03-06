@@ -1,17 +1,61 @@
-\item \defpoints{15} [Math review(Linear Algebra)] Rank properties. Suppose a matrix $A\in \mathbb{R}^{m\times n}$, prove:
+\item \defpoints{15} [Math review (Linear Algebra)] Rank properties. Suppose a matrix $A\in \mathbb{R}^{m\times n}$, prove:
 \begin{itemize}
-    \item[(a)] $\rank(A)\leq \min(m, n)$ ~\defpoints{4} (Hint: You just need to consider the foundamental transformation of the matrix. And how $\rank$ is defined.)
-    \item[(b)] $\rank(AB)\leq \min(\rank(A),\rank(B))$. ~\defpoints{4}
-    \item[(c)] $\rank(A^{\top}A)=\rank(A)$. ~\defpoints{4} (Hint: consider the identity between $\rank$ and $\nullity$)
+    \item[(a)] $\rank(A)\leq \min(m, n)$~\defpoints{4} (Hint: You just need to consider the foundamental transformation of the matrix. And how $\rank$ is defined.)
+    \item[(b)] $\rank(AB)\leq \min(\rank(A),\rank(B))$.~\defpoints{4}
+    \item[(c)] $\rank(A^{\top}A)=\rank(A)$.~\defpoints{4} (Hint: consider the identity between $\rank$ and $\nullity$)
     \item[(d)] What does the rank of a matrix essentially refer to? (Hint: consider the correspondence to the singularvalues.) ~\defpoints{3}
 \end{itemize}
 
-\textcolor{blue}{Solution} \\
+\textcolor{blue}{Solution}
 
+% Define commands for row and column spaces
+\newcommand{\Row}{\operatorname{Row}}
+\newcommand{\Col}{\operatorname{Col}}
 
+\begin{enumerate}[(a)]
+    \item 
+    \textbf{Proof:} The rank of $A$ equals the dimension of its row or column space.
+    
+    Since $\Row(A) \subseteq \mathbb{R}^n$, we have $\dim(\Row(A)) \leq n$.
+    
+    Similarly, $\Col(A) \subseteq \mathbb{R}^m$, so $\dim(\Col(A)) \leq m$.
+    
+    Therefore, $\rank(A) \leq \min(m, n)$.
 
+    \item 
+    \textbf{Proof:} We need to show $\rank(AB) \leq \min(\rank(A), \rank(B))$.
+    
+    First, $\Col(AB) \subseteq \Col(A)$ since columns of $AB$ are linear combinations of columns of $A$.
+    
+    This implies $\rank(AB) \leq \rank(A)$.
+    
+    For the second inequality, note that $\rank(AB) = \rank((AB)^{\top}) = \rank(B^{\top}A^{\top})$.
+    
+    By similar reasoning, $\rank(B^{\top}A^{\top}) \leq \rank(B^{\top}) = \rank(B)$.
+    
+    Combining these inequalities: $\rank(AB) \leq \min(\rank(A), \rank(B))$.
 
+    \item 
+    \textbf{Proof:} We'll show that $\nullity(A^{\top}A) = \nullity(A)$, which implies $\rank(A^{\top}A) = \rank(A)$.
+    
+    If $A^{\top}Ax = 0$, then $x^{\top}A^{\top}Ax = \|Ax\|^2 = 0$, which means $Ax = 0$.
+    
+    Conversely, if $Ax = 0$, then clearly $A^{\top}Ax = 0$.
+    
+    Thus, $\nullity(A^{\top}A) = \nullity(A)$.
+    
+    By the Rank-Nullity Theorem: $\rank(A^{\top}A) = n - \nullity(A^{\top}A) = n - \nullity(A) = \rank(A)$.
 
-
+    \item 
+    The rank of a matrix has several equivalent interpretations:
+    
+    \begin{itemize}
+        \item The number of linearly independent rows or columns
+        \item The dimension of the image (range) of the linear transformation
+        \item The number of non-zero singular values in the SVD decomposition $A = U\Sigma V^{\top}$
+    \end{itemize}
+    
+    Geometrically, the rank represents the number of dimensions preserved by the linear transformation represented by the matrix.
+\end{enumerate}
 
 \newpage

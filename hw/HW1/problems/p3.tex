@@ -7,13 +7,41 @@
     \item[(d)] Suppose $f: \mathbb{R}^n\rightarrow \mathbb{R}$ is a second order differentiable function. Write down the first order and second order's mean value theorem for $f(\mathbf{x})$ related to point $\mathbf{x}$ and $\mathbf{x}+\mathbf{d}$. ~\defpoints{4}
 \end{itemize}
 
-\textcolor{blue}{Solution} \\
+\textcolor{blue}{Solution}
 
+\begin{enumerate}[(a)]
+    \item The Taylor expansion around $x_0$ is:
+    \[
+    f(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2}(x - x_0)^2 + o((x-x_0)^2)
+    \]
 
+    \item 
+    \textit{First Order:} There exists $\xi \in (x, x+d)$ such that:
+    \[
+    f(x+d) = f(x) + f'(\xi)d
+    \]
+    
+    \textit{Second Order:} There exists $\xi \in (x, x+d)$ such that:
+    \[
+    f(x+d) = f(x) + f'(x)d + \frac{f''(\xi)}{2}d^2
+    \]
 
+    \item 
+    The Taylor expansion around $\mathbf{x}_0$ is:
+    \[
+    f(\mathbf{x}) = f(\mathbf{x}_0) + \nabla f(\mathbf{x}_0)^\top (\mathbf{x} - \mathbf{x}_0) + \frac{1}{2} (\mathbf{x} - \mathbf{x}_0)^\top \nabla^2 f(\mathbf{x}_0) (\mathbf{x} - \mathbf{x}_0) + o(\|\mathbf{x} - \mathbf{x}_0\|^2)
+    \]
 
-
-
-
+    \item 
+    \textit{First Order:} There exists $\theta \in (0,1)$ such that:
+    \[
+    f(\mathbf{x}+\mathbf{d}) = f(\mathbf{x}) + \nabla f(\mathbf{x} + \theta \mathbf{d})^\top \mathbf{d}
+    \]
+    
+    \textit{Second Order:} There exists $\theta \in (0,1)$ such that:
+    \[
+    f(\mathbf{x}+\mathbf{d}) = f(\mathbf{x}) + \nabla f(\mathbf{x})^\top \mathbf{d} + \frac{1}{2} \mathbf{d}^\top \nabla^2 f(\mathbf{x} + \theta \mathbf{d}) \mathbf{d}
+    \]
+\end{enumerate}
 
 \newpage
