@@ -1,0 +1,59 @@
+\item \defpoints{10} [Math review(Linear Algebra)] Singularvalue decomposition(SVD). \\
+$A=\left[\begin{array}{ll}1 & 1 \\ 0 & 1 \\ 1 & 0\end{array}\right]$. Find the SVD of $A=U \Sigma V^{\top}$.
+
+\textcolor{blue}{Solution}
+
+\begin{align}
+A^TA = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}
+\end{align}
+
+The eigenvalues are $\lambda_1 = 3$ and $\lambda_2 = 1$, giving singular values $\sigma_1 = \sqrt{3}$ and $\sigma_2 = 1$.
+
+For $\lambda_1 = 3$, we get $\vec{v}_1 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ 1 \end{bmatrix}$.
+
+For $\lambda_2 = 1$, we get $\vec{v}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 1 \\ -1 \end{bmatrix}$.
+
+Therefore:
+\begin{align}
+V = \begin{bmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \end{bmatrix}
+\end{align}
+
+Since $\vec{u}_i = \frac{1}{\sigma_i}A\vec{v}_i$, we have:
+
+For $\vec{u}_1$:
+\begin{align}
+\vec{u}_1 = \frac{1}{\sqrt{6}}\begin{bmatrix} 2 \\ 1 \\ 1 \end{bmatrix}
+\end{align}
+
+For $\vec{u}_2$:
+\begin{align}
+\vec{u}_2 = \frac{1}{\sqrt{2}}\begin{bmatrix} 0 \\ -1 \\ 1 \end{bmatrix}
+\end{align}
+
+For $\vec{u}_3$ (orthogonal to $\vec{u}_1$ and $\vec{u}_2$):
+\begin{align}
+\vec{u}_3 = \frac{1}{\sqrt{3}}\begin{bmatrix} 1 \\ -1 \\ -1 \end{bmatrix}
+\end{align}
+
+Therefore:
+\begin{align}
+U = \begin{bmatrix} \frac{2}{\sqrt{6}} & 0 & \frac{1}{\sqrt{3}} \\
+\frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{3}} \\
+\frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{3}} \end{bmatrix}
+\end{align}
+
+Form the matrix $\Sigma$ with singular values on the diagonal:
+\begin{align}
+\Sigma = \begin{bmatrix} \sqrt{3} & 0 \\ 0 & 1 \\ 0 & 0 \end{bmatrix}
+\end{align}
+
+So the SVD of $A$ is:
+\begin{align}
+A = U\Sigma V^T = \begin{bmatrix} \frac{2}{\sqrt{6}} & 0 & \frac{1}{\sqrt{3}} \\
+\frac{1}{\sqrt{6}} & -\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{3}} \\
+\frac{1}{\sqrt{6}} & \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{3}} \end{bmatrix}
+\begin{bmatrix} \sqrt{3} & 0 \\ 0 & 1 \\ 0 & 0 \end{bmatrix}
+\begin{bmatrix} \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}} \end{bmatrix}^T
+\end{align}
+
+\newpage

@@ -1,0 +1,73 @@
+\item \defpoints{25} [Convex Optimization Basics] Norm for a vector $\mathbf{x}\in\mathbb{R}^n$ or for a matrix $X\in\mathbb{R}^{m\times n}$ is a function $f:\mathbb{R}^{n}\rightarrow\mathbb{R}$ or $f:\mathbb{R}^{m\times n}\rightarrow\mathbb{R}$, which is widely used in optimization. Take vector's norm as example: they have many properties: 1. $f(\mathbf{x})\geq 0$, iff $\mathbf{x}=\mathbf{0}$ the equality holds; 2. $f(\alpha\mathbf{x})=|\alpha| f(\mathbf{x})$ for any $\alpha\in\mathbb{R}$; 3. $f(\mathbf{x}+\mathbf{y})\leq f(\mathbf{x})+f(\mathbf{y})$ for any $\mathbf{x},\mathbf{y}\in\mathbb{R}^n$. And matrices norms are similar, but you \textbf{should not} use them directly in this problem.
+\begin{itemize}
+    \item[(a)] Proof: Any vector norm $f:\mathbb{R}^{n}\rightarrow\mathbb{R}$ is convex. [Hint: Consider the definition of convex function: $\forall\theta\in[0,1], f(\theta\mathbf{x}+(1-\theta)\mathbf{y})\leq \theta f(\mathbf{x})+(1-\theta)f(\mathbf{y})$.] ~\defpoints{5}
+    \item[(b)] Let $f(X) = \|X\|_2$ be the spectral norm of a matrix $X \in \mathbb{R}^{m \times n}$, defined as the largest singular value of $X$. Prove that $f(X)$ is convex. [$\textcolor{blue}{\text{Hints:} 1. \lambda_{\max}(A)=\sup\limits_{\mathbf{y}\in\mathbb{R}^n}\dfrac{\mathbf{y}^{\top}A\mathbf{y}}{\|\mathbf{y}\|_2^2}, 2. \forall\mathbf{y}, \text{if } g(X,\mathbf{y}) \text{is convex in } X, \text{then }}$ $\textcolor{blue}{f(X)=\sup\limits_{\mathbf{y}\in\mathbb{R}^n}g(X,\mathbf{y}) \text{ is convex}}.$] \defpoints{10}
+    \item[(c)] Let $f(X) = \sum\limits_{i=1}^{r} \sigma_i(X)$ be the the nuclear norm of  a matrix $X \in \mathbb{R}^{m \times n}$,where $\sigma_i(X)$ are the singular values of $X$. Prove that $f(X)$ is convex. [$\textcolor{blue}{\text{Hint: } \|X\|_* = \sup\limits_{\|Z\|_2 \leq 1} <Z,X>}$] \defpoints{10}
+\end{itemize}
+
+\textcolor{blue}{Solution}
+
+\begin{enumerate}
+    \item 
+    Let \(f:\mathbb{R}^n \to \mathbb{R}\) be a norm. For any \(\mathbf{x},\mathbf{y}\in\mathbb{R}^n\) and \(\theta\in [0,1]\):
+\[
+\begin{aligned}
+f(\theta \mathbf{x} + (1-\theta) \mathbf{y}) &\le f(\theta \mathbf{x}) + f((1-\theta) \mathbf{y}) && \text{(By property 3)} \\
+&= \theta f(\mathbf{x}) + (1-\theta) f(\mathbf{y}) && \text{(By property 2)}
+\end{aligned}
+\]
+This satisfies the definition of convexity, so \(f\) is convex.
+
+\bigskip
+
+    \item 
+    The spectral norm of a matrix \(X\) is defined as:
+    \[
+    \|X\|_2 = \sup_{\|\mathbf{y}\|_2 = 1} \|X\mathbf{y}\|_2 = \sup_{\|\mathbf{z}\|_2 = \|\mathbf{y}\|_2 = 1} \mathbf{z}^\top X \mathbf{y}
+    \]
+
+For any fixed unit vectors \(\mathbf{z}\) and \(\mathbf{y}\), the function \(g(X) = \mathbf{z}^\top X \mathbf{y}\) is linear in \(X\).
+
+For any \(X_1, X_2\) and \(\theta \in [0,1]\):
+\[
+\begin{aligned}
+\|\theta X_1 + (1-\theta)X_2\|_2 &= \sup_{\|\mathbf{z}\|_2 = \|\mathbf{y}\|_2 = 1} \mathbf{z}^\top (\theta X_1 + (1-\theta)X_2) \mathbf{y} \\
+&= \sup_{\|\mathbf{z}\|_2 = \|\mathbf{y}\|_2 = 1} [\theta(\mathbf{z}^\top X_1 \mathbf{y}) + (1-\theta)(\mathbf{z}^\top X_2 \mathbf{y})] \\
+&\leq \theta \sup_{\|\mathbf{z}\|_2 = \|\mathbf{y}\|_2 = 1} \mathbf{z}^\top X_1 \mathbf{y} + (1-\theta) \sup_{\|\mathbf{z}\|_2 = \|\mathbf{y}\|_2 = 1} \mathbf{z}^\top X_2 \mathbf{y} \\
+&= \theta \|X_1\|_2 + (1-\theta) \|X_2\|_2
+\end{aligned}
+\]
+
+Therefore, the spectral norm is convex.
+
+\bigskip
+
+    \item 
+    The nuclear norm of a matrix \(X\) is defined as the sum of its singular values:
+The nuclear norm of a matrix \(X\) is defined as the sum of its singular values:
+\[
+\|X\|_* = \sum_{i=1}^{r} \sigma_i(X)
+\]
+
+Using the hint, we can express the nuclear norm as:
+\[
+\|X\|_* = \sup_{\|Z\|_2 \leq 1} \langle Z, X \rangle
+\]
+where \(\langle Z, X \rangle = \text{trace}(Z^\top X)\).
+
+For any fixed \(Z\) with \(\|Z\|_2 \leq 1\), the function \(g(X) = \langle Z, X \rangle\) is linear in \(X\).
+
+For any \(X_1, X_2\) and \(\theta \in [0,1]\):
+\[
+\begin{aligned}
+\|\theta X_1 + (1-\theta)X_2\|_* &= \sup_{\|Z\|_2 \leq 1} \langle Z, \theta X_1 + (1-\theta)X_2 \rangle \\
+&= \sup_{\|Z\|_2 \leq 1} [\theta \langle Z, X_1 \rangle + (1-\theta) \langle Z, X_2 \rangle] \\
+&\leq \theta \sup_{\|Z\|_2 \leq 1} \langle Z, X_1 \rangle + (1-\theta) \sup_{\|Z\|_2 \leq 1} \langle Z, X_2 \rangle \\
+&= \theta \|X_1\|_* + (1-\theta) \|X_2\|_*
+\end{aligned}
+\]
+
+Therefore, the nuclear norm is convex.
+
+\end{enumerate}
+\newpage

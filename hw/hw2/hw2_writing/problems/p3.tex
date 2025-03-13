@@ -1,0 +1,36 @@
+\item \defpoints{10} [Log-sum Inequality] Recall Jensen's inequality $f(\mathbb{E}(X)) \leq \mathbb{E}(f(X))$ if $f$ is convex for any random variable $X$. Proof the log-sum inequality:
+\[ \sum_{i=1}^{n} a_i \log \frac{a_i}{b_i} \geq \left( \sum_{i=1}^{n} a_i\right) \log \frac{\sum_{i=1}^{n} a_i}{\sum_{i=1}^{n} b_i} \]
+where $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$ are positive numbers.
+
+\textcolor{blue}{Solution}
+
+Define the weights
+\[
+\alpha_i = \frac{a_i}{\sum_{j=1}^{n} a_j}, \quad i = 1,2,\dots,n.
+\]
+Since \(a_i > 0\) for all \(i\), we have \(\alpha_i > 0\) and \(\sum_{i=1}^{n}\alpha_i = 1\).
+
+Dividing the given inequality by \(\sum_{i=1}^{n} a_i\) (which is positive), it is equivalent to showing
+\[
+\sum_{i=1}^{n} \alpha_i \log \frac{a_i}{b_i} \ge \log \frac{\sum_{i=1}^{n} a_i}{\sum_{i=1}^{n} b_i}.
+\]
+which is equivalent to the following inequality that we will prove:
+\[
+-\sum_{i=1}^{n} \alpha_i \log \frac{b_i}{a_i} \ge \log \frac{\sum_{i=1}^{n} a_i}{\sum_{i=1}^{n} b_i}.
+\]
+
+
+\textbf{Proof:}
+
+Since $-\log$ is a convex function, by Jensen's inequality:
+\[ -\sum_{i=1}^{n} \alpha_i \log \frac{b_i}{a_i} \geq -\log \left(\sum_{i=1}^{n} \alpha_i \frac{b_i}{a_i}\right) \]
+
+Note that:
+\[ \sum_{i=1}^{n} \alpha_i \frac{b_i}{a_i} = \sum_{i=1}^{n} \frac{a_i}{\sum_{j=1}^{n} a_j} \cdot \frac{b_i}{a_i} = \frac{\sum_{i=1}^{n} b_i}{\sum_{i=1}^{n} a_i} \]
+
+Therefore:
+\[ -\sum_{i=1}^{n} \alpha_i \log \frac{b_i}{a_i} \geq -\log \frac{\sum_{i=1}^{n} b_i}{\sum_{i=1}^{n} a_i} = \log \frac{\sum_{i=1}^{n} a_i}{\sum_{i=1}^{n} b_i} \]
+
+So this completes the proof of the log-sum inequality.
+
+\newpage

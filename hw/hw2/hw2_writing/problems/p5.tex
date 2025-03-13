@@ -1,0 +1,185 @@
+\item \defpoints{20} [Decision Tree] A dataset is given below. Now we want to discover the relationship between the features and the target variable by using a Decision Tree.
+
+\begin{table}[h]
+    \centering
+    \caption{Tennis playing dataset with features}
+    \label{tab:tennis-dataset}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Outlook $\left(X_{1}\right)$ & Temperature $\left(X_{2}\right)$ & Humidity $\left(X_{3}\right)$ & Play Tennis? $(Y)$ \\
+        \hline
+        sunny & hot & high & no \\
+        \hline
+        overcast & hot & high & yes \\
+        \hline
+        rain & mild & high & yes \\
+        \hline
+        rain & cool & normal & yes \\
+        \hline
+        sunny & mild & high & no \\
+        \hline
+        sunny & mild & normal & yes \\
+        \hline
+        rain & mild & normal & yes \\
+        \hline
+        overcast & hot & normal & yes \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{enumerate}
+    \item Using the dataset above, calculate the mutual information for each feature ($X_{1}, X_{2}, X_{3}$) to determine the root node for a Decision Tree trained on the above data.
+    \begin{itemize}
+        \item What is $I\left(Y ; X_{1}\right)$? \defpoints{3}
+        \item What is $I\left(Y ; X_{2}\right)$? \defpoints{3}
+        \item What is $I\left(Y ; X_{3}\right)$? \defpoints{3}
+        \item What feature should be split on at the root node? \defpoints{1}
+    \end{itemize}
+
+    \item Calculate what the next split should be. \defpoints{5}
+
+    \item Draw the resulting tree. \defpoints{5}
+\end{enumerate}
+
+\textcolor{blue}{Solution}
+
+\begin{enumerate}
+  \item 
+  \begin{align*}
+  P(Y=\text{yes}) &= \frac{6}{8} = 0.75\\
+  P(Y=\text{no}) &= \frac{2}{8} = 0.25\\
+  H(Y) &= -(0.75\log_2 0.75 + 0.25\log_2 0.25) \approx 0.811
+  \end{align*}
+
+  \subsubsection*{(a) $I(Y;X_1)$}
+  Since from the table, we can get the following:
+  \begin{itemize}
+    \item $P(X_1=\text{sunny}) = \frac{3}{8}$
+    \item $P(X_1=\text{overcast}) = \frac{2}{8}$
+    \item $P(X_1=\text{rain}) = \frac{3}{8}$
+  \end{itemize}
+  And we can get the following:
+  \begin{itemize}
+    \item $P(Y=\text{yes}|X_1=\text{sunny}) = \frac{1}{3}$
+    \item $P(Y=\text{no}|X_1=\text{sunny}) = \frac{2}{3}$
+    \item $P(Y=\text{yes}|X_1=\text{overcast}) = 1$
+    \item $P(Y=\text{yes}|X_1=\text{rain}) = 1$
+  \end{itemize}
+
+  So we can calculate the conditional entropy:
+  \begin{align*}
+  H(Y|X_1 = \text{sunny}) &= -\frac{1}{3}\log_2 \frac{1}{3} - \frac{2}{3}\log_2 \frac{2}{3} \approx 0.918\\
+  H(Y|X_1 = \text{overcast}) &= 0\\
+  H(Y|X_1 = \text{rain}) &= 0\\
+  \end{align*}
+
+  So we can get the following:
+  \begin{align*}
+  H(Y|X_1) &= \frac{3}{8}(0.918) + \frac{2}{8}(0) + \frac{3}{8}(0) \approx 0.344\\
+  I(Y;X_1) &= H(Y) - H(Y|X_1) \approx 0.811 - 0.344 \approx 0.467
+  \end{align*}
+
+  \subsubsection*{(b) $I(Y;X_2)$}
+  Since from the table, we can get the following:
+  \begin{itemize}
+    \item $P(X_2=\text{hot}) = \frac{3}{8}$
+    \item $P(X_2=\text{mild}) = \frac{4}{8}$
+    \item $P(X_2=\text{cool}) = \frac{1}{8}$
+  \end{itemize}
+
+  And we can get the following:
+  \begin{itemize}
+    \item $P(Y=\text{yes}|X_2=\text{hot}) = \frac{2}{3}$
+    \item $P(Y=\text{no}|X_2=\text{hot}) = \frac{1}{3}$
+    \item $P(Y=\text{yes}|X_2=\text{mild}) = \frac{3}{4}$
+    \item $P(Y=\text{no}|X_2=\text{mild}) = \frac{1}{4}$
+    \item $P(Y=\text{yes}|X_2=\text{cool}) = 1$
+  \end{itemize}
+
+  So we can calculate the conditional entropy:
+  \begin{align*}
+  H(Y|X_2 = \text{hot}) &= -\frac{2}{3}\log_2 \frac{2}{3} - \frac{1}{3}\log_2 \frac{1}{3} \approx 0.918\\
+  H(Y|X_2 = \text{mild}) &= -\frac{3}{4}\log_2 \frac{3}{4} - \frac{1}{4}\log_2 \frac{1}{4} \approx 0.811\\
+  H(Y|X_2 = \text{cool}) &= 0\\
+  \end{align*}
+  
+  
+  Conditional entropy:
+  \begin{align*}
+  H(Y|X_2) &= \frac{3}{8}(0.918) + \frac{4}{8}(0.811) + \frac{1}{8}(0) \approx 0.750\\
+  I(Y;X_2) &= H(Y) - H(Y|X_2) \approx 0.811 - 0.750 \approx 0.061
+  \end{align*}
+
+  \subsubsection*{(c) $I(Y;X_3)$}
+  Since from the table, we can get the following:
+  \begin{itemize}
+    \item $P(X_3=\text{high}) = \frac{4}{8}$
+    \item $P(X_3=\text{normal}) = \frac{4}{8}$
+  \end{itemize}
+
+  And we can get the following:
+  \begin{itemize}
+    \item $P(Y=\text{yes}|X_3=\text{high}) = \frac{2}{4}$
+    \item $P(Y=\text{no}|X_3=\text{high}) = \frac{2}{4}$
+    \item $P(Y=\text{yes}|X_3=\text{normal}) = 1$
+  \end{itemize}
+  
+  Conditional entropy:
+  \begin{align*}
+  H(Y|X_3) &= \frac{4}{8}(1) + \frac{4}{8}(0) = 0.5\\
+  I(Y;X_3) &= H(Y) - H(Y|X_3) \approx 0.811 - 0.5 \approx 0.311
+  \end{align*}
+
+  \subsubsection*{(d)}
+
+  By comparing information gains, we choose \textbf{Outlook $(X_1)$} as the root node because it has the highest information gain.
+
+  \item 
+  After splitting on Outlook, we have:
+  \begin{itemize}
+    \item \textbf{Outlook = overcast}: All examples are "yes" (pure node)
+    \item \textbf{Outlook = rain}: All examples are "yes" (pure node)
+    \item \textbf{Outlook = sunny}: The remaining examples are "no" and "yes" (not pure node) so we need to split further
+  \end{itemize}
+  
+  For the sunny branch, we analyze the remaining features:
+  
+  \begin{center}
+  \begin{tabular}{|c|c|c|}
+  \hline
+  Feature & Values in sunny branch & Purity \\
+  \hline
+  Temperature & hot: 1 "no" & Pure \\
+  & mild: 1 "yes", 1 "no" & Not pure \\
+  \hline
+  Humidity & high: 2 "no" & Pure \\
+  & normal: 1 "yes" & Pure \\
+  \hline
+  \end{tabular}
+  \end{center}
+  
+  Since Humidity creates pure splits in the sunny branch, we choose Humidity($X_3$) as the next split.
+
+  \item \textbf{Decision Tree:}
+  \begin{center}
+  \begin{tikzpicture}[
+    level 1/.style={sibling distance=45mm},
+    level 2/.style={sibling distance=25mm},
+    decision/.style={rectangle, rounded corners, draw=blue!70, fill=blue!10, minimum width=25mm, minimum height=8mm, text centered},
+    leaf/.style={rectangle, rounded corners=8pt, draw=green!70, fill=green!10, minimum width=15mm, minimum height=7mm, text centered},
+    edge_label/.style={midway, fill=white, font=\small\itshape}
+  ]
+  \node[decision] {Outlook}
+    child {node[leaf] {yes} edge from parent node[edge_label, left] {overcast}}
+    child {node[leaf] {yes} edge from parent node[edge_label, left] {rain}}
+    child {node[decision] {Humidity} 
+      child {node[leaf] {no} edge from parent node[edge_label, left] {high}}
+      child {node[leaf] {yes} edge from parent node[edge_label, right] {normal}}
+      edge from parent node[edge_label, right] {sunny}
+    };
+  \end{tikzpicture}
+  \end{center}
+
+\end{enumerate}
+
+\newpage
