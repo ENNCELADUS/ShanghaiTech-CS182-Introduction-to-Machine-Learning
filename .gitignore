@@ -1,1 +1,5 @@
 /textbook
+*:Zone.Identifier
+
+# Large files
+hw/hw2/hw2_coding/datasets/cifar-10-python.tar.gz
