@@ -1,1 +1,22 @@
 /textbook
+/hw/hw2/hw2_coding/datasets
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.so
+*.egg-info/
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+
+# Zone.Identifier files (Windows)
+*:Zone.Identifier
