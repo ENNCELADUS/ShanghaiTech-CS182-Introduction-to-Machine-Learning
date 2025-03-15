@@ -1,5 +1,25 @@
 /textbook
-*:Zone.Identifier
+/hw/hw2/hw2_coding/datasets
 
 # Large files
 hw/hw2/hw2_coding/datasets/cifar-10-python.tar.gz
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.so
+*.egg-info/
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+
+# Zone.Identifier files (Windows)
+*:Zone.Identifier
