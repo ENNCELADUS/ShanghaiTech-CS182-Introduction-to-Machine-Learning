@@ -1,0 +1,37 @@
+\item \defpoints{10} [Leave-one-out Cross-validation]
+
+Select each training example in turn as the single example to be held-out, train the classifier on the basis of all the remaining training examples, test the resulting classifier on the held-out example, and count the errors.
+
+Let the superscript $-i$ denote the parameters we would obtain by finding the SVM classifier $f$ without the $i$th training example. Define the \textit{leave-one-out CV error} as
+\begin{equation}
+    \frac{1}{n}\sum_{i=1}^n\mathcal{L}(y_i,f(\mathbf{x}_i;\mathbf{w}^{-i},b^{-i})),
+\end{equation}
+where $\mathcal{L}$ is the zero-one loss. Prove that
+\begin{equation}
+    \text{leave-one-out CV error}\leq \frac{\text{number of support vectors}}{\text{n}}
+\end{equation}
+
+\solution
+In an SVM, only support vectors (SVs) affect the decision boundary. These are precisely the training examples with non-zero Lagrange multipliers.
+
+\textbf{Case 1:} If $(x_i, y_i)$ is \emph{not} a support vector:
+It lies strictly on the correct side of the margin.
+Removing it leaves the SVM solution unchanged: $f(x_i; \mathbf{w}^{-i}, b^{-i}) = f(x_i; \mathbf{w}, b)$.
+It remains correctly classified in leave-one-out testing.
+Therefore, $\mathcal{L}(y_i, f(x_i; \mathbf{w}^{-i}, b^{-i})) = 0$.
+
+\textbf{Case 2:} If $(x_i, y_i)$ \emph{is} a support vector:
+It contributes to defining the decision boundary.
+Removing it can change the hyperplane.
+It may be misclassified in leave-one-out testing.
+At worst, $\mathcal{L}(y_i, f(x_i; \mathbf{w}^{-i}, b^{-i})) = 1$.
+
+Let $S \subseteq \{1, 2, \dots, n\}$ be the set of support vector indices.
+Only support vectors can cause leave-one-out classification errors.
+The number of leave-one-out misclassifications is at most $|S|$.
+The leave-one-out error is bounded by:
+\[
+\frac{1}{n} \sum_{i=1}^n \mathcal{L}(y_i, f(x_i; \mathbf{w}^{-i}, b^{-i})) \leq \frac{|S|}{n} = \frac{\text{number of support vectors}}{n}
+\]
+
+\newpage

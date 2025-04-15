@@ -1,0 +1,86 @@
+\item \defpoints{10} [Probability and Estimation]
+
+The Poisson distribution is a useful discrete distribution which can be used to model the number of occurrences of something per unit time. For example, in networking, the number of packets to arrive in a given time window is often assumed to follow a Poisson distribution.
+$\mathcal{D}=\{ x_{1}, x_{2}, \ldots, x_{n} \}, n>1$ are i.i.d. samples from exponential distribution with parameter $\lambda > 0$, i.e., $X \sim \text{Expo}(\lambda)$. Recall the PDF of exponential distribution is
+$$p(x\mid \lambda) = \begin{cases}
+\lambda e^{-\lambda x},&\quad x > 0 \\
+0,&\quad \text{otherwise}
+\end{cases}$$
+
+\begin{itemize}
+\item[(a)] To derive the posterior distribution of $\lambda$, we assume its prior distribution follows gamma distribution with parameters $\alpha,\beta > 0$, i.e., $\lambda \sim\text{Gamma}(\alpha,\beta)$ (since the range of gamma distribution is also $(0,+\infty)$, thus it's a plausible assumption). The PDF of $\lambda$ is given by
+\begin{align*}
+p(\lambda\mid \alpha,\beta) &= \frac{\beta^{\alpha}}{\Gamma(\alpha)} \lambda^{\alpha-1}e^{-\lambda\beta} \\
+\text{where \ \ \ \ } \Gamma(\alpha) &= \int_{0}^{+\infty} t^{\alpha-1}e^{-t}dt,\ \alpha>0.
+\end{align*}
+Show that the posterior distribution $p(\lambda\mid \mathcal{D})$ is also a gamma distribution and identify its parameters. Hints: Feel free to drop constants. \defpoints{5}
+
+\item[(b)] Derive the maximum a posterior (MAP) estimation for $\lambda$ under $\text{Gamma}(\alpha,\beta)$ prior. \defpoints{5}
+
+\end{itemize}
+
+\solution
+\begin{enumerate}[(a)]
+    \item 
+    The probability of $p(D \mid \lambda)$ is
+    \[
+    p(D \mid \lambda) = \prod_{i=1}^{n} p(x_i \mid \lambda) 
+    = \prod_{i=1}^{n} \lambda e^{-\lambda x_i}
+    = \lambda^n \exp\left(-\lambda \sum_{i=1}^{n} x_i\right).
+    \]
+    By Bayes' rule, the posterior distribution is :
+    \[
+    p(\lambda \mid \mathcal{D}) \propto p(\lambda \mid \alpha, \beta) \, p(D \mid \lambda).
+    \]
+    which is proportional to:
+    \[
+    p(\lambda \mid \mathcal{D}) \propto \lambda^{\alpha-1} e^{-\lambda\beta} \cdot \lambda^n e^{-\lambda\sum_{i=1}^{n} x_i}
+    = \lambda^{\alpha+n-1} \exp\left[-\lambda \left(\beta+\sum_{i=1}^{n} x_i\right)\right].
+    \]
+    Thus, the posterior distribution is
+    \[
+    \lambda \mid \mathcal{D} \sim \text{Gamma}\Bigl(\alpha+n,\; \beta+\sum_{i=1}^{n} x_i\Bigr).
+    \]
+    which is also a gamma distribution.
+    
+    \item 
+    The PDF of the posterior distribution is:
+    \[
+    p(\lambda \mid \mathcal{D}) = \frac{\beta^{\alpha+n}}{\Gamma(\alpha+n)} \lambda^{\alpha+n-1} e^{-\lambda(\beta+\sum_{i=1}^{n} x_i)}
+    \]
+    Take the natural logarithm of the PDF:
+    \[
+    \ln p(\lambda \mid \mathcal{D}) = (\alpha+n-1) \ln \lambda - \lambda (\beta+\sum_{i=1}^{n} x_i) - \ln \Gamma(\alpha+n) + n \ln \lambda
+    \]
+    Differentiate with respect to \(\lambda\):
+    \[
+    \frac{d}{d\lambda} \ln p(\lambda \mid \mathcal{D}) = \frac{\alpha+n-1}{\lambda} - (\beta+\sum_{i=1}^{n} x_i)    
+    \]
+    Set the derivative to zero to find the maximum:
+    \[
+    \frac{\alpha+n-1}{\lambda} - (\beta+\sum_{i=1}^{n} x_i) = 0
+    \]
+    Solve for \(\lambda\):
+    \[
+    \lambda = \frac{\alpha+n-1}{\beta+\sum_{i=1}^{n} x_i}
+    \]
+    Therefore, the MAP estimate is
+    \[
+    \lambda_{\text{MAP}} = \frac{\alpha+n-1}{\beta+\sum_{i=1}^{n} x_i}
+    \]
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage

@@ -1,0 +1,86 @@
+\item \defpoints{10} [Linear Classification] Consider the ``Multi-class Logistic Regression'' algorithm. Given training set $\mathcal{D}=\{(x^i,y^i)\mid i=1,\ldots,n\}$ where $x^i\in \mathbb{R}^{p+1}$ is the feature vector and $y^i\in \mathbb{R}^{k}$ is a one-hot binary vector indicating $k$ classes. We want to find the parameter $\hat{\beta}=[\hat{\beta}_1,\ldots,\hat{\beta}_k]\in \mathbb{R}^{(p+1)\times k}$ that maximize the likelihood for the training set. Introducing the softmax function, we assume our model has the form
+$$p(y_c^i=1\mid x^i;\beta) = \frac{\exp(\beta_c^\top x^i)}{\sum_{c'}\exp(\beta_{c'}^\top x^i)}$$
+where $y_c^i$ is the $c$-th element of $y^i$.
+
+\begin{itemize}
+\item[(a)] Complete the derivation of the conditional log likelihood for our model, which is
+\begin{align*}
+    \ell(\beta) = \ln \prod_{i=1}^{n} p(y_t^i\mid x^i;\beta)
+    =\sum_{i=1}^{n}\sum_{c=1}^{k}\left[ y_c^i(\beta_c^\top x^i) - y_c^i\ln \left(\sum_{c'}\exp(\beta_{c'}^\top x^i) \right)\right].
+\end{align*}
+For simplicity, we abbreviate $p(y_t^i=1\mid x^i;\beta)$ as $p(y_t^i\mid x^i;\beta)$, where $t$ is the true class for $x^i$.~\defpoints{5}
+\item[(b)] Derive the gradient of $\ell(\beta)$ w.r.t. $\beta_1$, i.e.,
+$$\nabla_{\beta_1}\ell(\beta) = \nabla_{\beta_1} \sum_{i=1}^{n}\sum_{c=1}^{k}\left[ y_c^i(\beta_c^\top x^i) - y_c^i\ln \left(\sum_{c'}\exp(\beta_{c'}^\top x^i) \right)\right]$$
+
+Remark: Log likelihood is always concave; thus, we can optimize our model using gradient ascent. (The gradient of $\ell(\beta)$ w.r.t. $\beta_2,\ldots,\beta_k$ is similar, you don't need to write them)~\defpoints{5}
+\end{itemize}
+
+\solution
+\begin{enumerate}[(a)]
+    \item 
+    \[
+    p(y^i\mid x^i;\beta)=\prod_{c=1}^{k}\left( \frac{\exp(\beta_c^\top x^i)}{\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)} \right)^{y_c^i}.
+    \]
+    Taking the logarithm:
+    \[
+    \ell(\beta) = \ln \prod_{i=1}^{n} p(y^i\mid x^i;\beta)
+    = \sum_{i=1}^{n} \ln \prod_{c=1}^{k} \left( \frac{\exp(\beta_c^\top x^i)}{\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)} \right)^{y_c^i}.
+    \]
+    This simplifies to
+    \[
+    \ell(\beta)=\sum_{i=1}^{n}\sum_{c=1}^{k} y_c^i \left[ \beta_c^\top x^i - \ln\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right) \right].
+    \]
+    Since for each \(i\) the one-hot vector satisfies \(\sum_{c=1}^{k} y_c^i=1\), and \(t\) is the true class (i.e. \(y_t^i=1\)), the above can also be written as
+    \[
+    \ell(\beta)=\sum_{i=1}^{n} \left[ \beta_t^\top x^i - \ln\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right) \right].
+    \]
+    
+    \item 
+    Note that in the inner sum the only terms that depend on \(\beta_1\) are those with \(c=1\). Thus:
+    \[
+    \nabla_{\beta_1}\ell(\beta) = \sum_{i=1}^{n} \nabla_{\beta_1} \left[ y_1^i (\beta_1^\top x^i) - y_1^i \ln\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right) \right].
+    \]
+    First term: 
+    \[
+    \nabla_{\beta_1} \left[y_1^i (\beta_1^\top x^i)\right]= y_1^i x^i.
+    \]
+    Second term: 
+    \[
+    -y_1^i\nabla_{\beta_1}\ln\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right)
+    = -y_1^i\frac{1}{\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)} \nabla_{\beta_1}\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right).
+    \]
+    Since only the term with \(c'=1\) depends on \(\beta_1\), we have
+    \[
+    -y_1^i\nabla_{\beta_1}\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right)
+    = -y_1^i\nabla_{\beta_1}\exp(\beta_1^\top x^i)
+    = -y_1^i\exp(\beta_1^\top x^i)x^i.
+    \]
+    Thus,
+    \[
+    -y_1^i\nabla_{\beta_1}\ln\left(\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)\right)
+    = -y_1^i\frac{\exp(\beta_1^\top x^i)x^i}{\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)}.
+    \]
+    Combining both terms:
+    \[
+    \nabla_{\beta_1}\ell(\beta)
+    = \sum_{i=1}^{n}\left[ y_1^i x^i - y_1^i \frac{\exp(\beta_1^\top x^i)x^i}{\sum_{c'=1}^{k}\exp(\beta_{c'}^\top x^i)} \right].
+    \]
+    Thus, the gradient becomes
+    \[
+    \nabla_{\beta_1}\ell(\beta)= \sum_{i=1}^{n} \left[ y_1^i - p(y_1^i=1\mid x^i;\beta) \right]x^i.
+    \]
+    
+\end{enumerate} 
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
