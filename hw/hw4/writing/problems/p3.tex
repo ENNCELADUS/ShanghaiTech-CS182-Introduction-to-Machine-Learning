@@ -1,0 +1,61 @@
+\item \defpoints{10} [Linear Regression and Classification]
+
+(a) When we talk about linear regression, what does `linear' regard to? \defpoints{2}
+
+(b) Assume that there are $n$ given training examples $\{(x_1, y_1), (x_2, y_2), \cdots, (x_n, y_n)\}$, where each input data point $x_i$ has $m$ real valued features. When $m > n$, the linear regression model is equivalent to solving an under-determined system of linear equations $\mathbf{y} = \mathbf{X}\beta$. One popular way to estimate $\beta$ is to consider the so-called ridge regression:
+$$\argmin_{\beta} ||\mathbf{y}-\mathbf{X}\mathbf{\beta}||_2^2 + \lambda||\beta||_2^2$$
+for some $\lambda > 0$. This is also known as Tikhonov regularization. Show that the optimal solution $\beta^*$ to the above optimization problem is given by
+$$\mathbf{\beta}^* = (\mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^{\top}\mathbf{y}$$
+Hint: You need to prove that given $\lambda>0$, $\mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I}$ is invertible. \defpoints{5}
+
+(c) Is the given data set linear separable? If yes, construct a linear hypothesis function to separate the given data set. If no, explain the reason. \defpoints{3}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|cccccc}
+        Data & (1,3) & (4,4) & (3,-6) & (-2,1) & (-3,5) & (-6,-4) \\ \hline
+        Label & +1 & -1 & -1 & +1 & -1 & -1
+    \end{tabular}
+    \label{tab:my_label}
+\end{table}
+
+\solution
+\begin{enumerate}[(a)]
+    \item In linear regression, “linear” refers to the hypothesis being a linear combination of the input features; that is, the model is linear in the parameters.
+    
+    \item Let the objective function be $J(\beta) = ||\mathbf{y}-\mathbf{X}\mathbf{\beta}||_2^2 + \lambda||\beta||_2^2$.
+    \begin{align*} J(\beta) &= (\mathbf{y}-\mathbf{X}\mathbf{\beta})^{\top}(\mathbf{y}-\mathbf{X}\mathbf{\beta}) + \lambda \mathbf{\beta}^{\top}\mathbf{\beta} \\ &= \mathbf{y}^{\top}\mathbf{y} - 2\mathbf{\beta}^{\top}\mathbf{X}^{\top}\mathbf{y} + \mathbf{\beta}^{\top}\mathbf{X}^{\top}\mathbf{X}\mathbf{\beta} + \lambda \mathbf{\beta}^{\top}\mathbf{I}\mathbf{\beta} \end{align*}
+    To find the minimum, we can compute the gradient:
+    \[ \nabla_{\beta} J(\beta) = -2\mathbf{X}^{\top}\mathbf{y} + 2\mathbf{X}^{\top}\mathbf{X}\mathbf{\beta} + 2\lambda \mathbf{I}\mathbf{\beta} \]
+    Setting $\nabla_{\beta} J(\beta) = \mathbf{0}$:
+    \begin{align*} -2\mathbf{X}^{\top}\mathbf{y} + 2\mathbf{X}^{\top}\mathbf{X}\mathbf{\beta}^* + 2\lambda \mathbf{I}\mathbf{\beta}^* &= \mathbf{0} \\ (\mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I})\mathbf{\beta}^* &= \mathbf{X}^{\top}\mathbf{y} \end{align*}
+    To show that $\mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I}$ is invertible for $\lambda > 0$:
+    \begin{itemize}
+        \item $\mathbf{X}^{\top}\mathbf{X}$ is positive semi-definite (PSD), since for any vector $\mathbf{z} \neq \mathbf{0}$, $\mathbf{z}^{\top}(\mathbf{X}^{\top}\mathbf{X})\mathbf{z} = (\mathbf{X}\mathbf{z})^{\top}(\mathbf{X}\mathbf{z}) = ||\mathbf{X}\mathbf{z}||_2^2 \ge 0$.
+        \item $\lambda \mathbf{I}$ is positive definite (PD) for $\lambda > 0$, since for any vector $\mathbf{z} \neq \mathbf{0}$, $\mathbf{z}^{\top}(\lambda \mathbf{I})\mathbf{z} = \lambda \mathbf{z}^{\top}\mathbf{z} = \lambda ||\mathbf{z}||_2^2 > 0$.
+        \item The sum of a PSD matrix and a PD matrix is PD. Let $\mathbf{A} = \mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I}$. For $\mathbf{z} \neq \mathbf{0}$, $\mathbf{z}^{\top}\mathbf{A}\mathbf{z} = \mathbf{z}^{\top}\mathbf{X}^{\top}\mathbf{X}\mathbf{z} + \mathbf{z}^{\top}\lambda \mathbf{I}\mathbf{z} = ||\mathbf{X}\mathbf{z}||_2^2 + \lambda ||\mathbf{z}||_2^2$. Since $\lambda > 0$ and $||\mathbf{z}||_2^2 > 0$, $\lambda ||\mathbf{z}||_2^2 > 0$. Since $||\mathbf{X}\mathbf{z}||_2^2 \ge 0$, we have $\mathbf{z}^{\top}\mathbf{A}\mathbf{z} > 0$.
+        \item A positive definite matrix is always invertible.
+    \end{itemize}
+    Therefore, we can multiply by the inverse:
+    \[ \mathbf{\beta}^* = (\mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I})^{-1}\mathbf{X}^{\top}\mathbf{y} \]
+
+    \item The data set is not linearly separable.
+    
+    Consider the line passing through the two points with label +1: $P_1$ and $P_2$. The equation of this line is $y - 1 = \frac{3-1}{1-(-2)}(x - (-2))$, which simplifies to $2x - 3y + 7 = 0$.
+    We evaluate the expression $2x - 3y + 7$ for the points with label -1:
+    \begin{itemize}
+        \item $N_1(4,4): 2(4) - 3(4) + 7 = 8 - 12 + 7 = 3 > 0$
+        \item $N_2(3,-6): 2(3) - 3(-6) + 7 = 6 + 18 + 7 = 31 > 0$
+        \item $N_3(-3,5): 2(-3) - 3(5) + 7 = -6 - 15 + 7 = -14 < 0$
+        \item $N_4(-6,-4): 2(-6) - 3(-4) + 7 = -12 + 12 + 7 = 7 > 0$
+    \end{itemize}
+    Since the points with label -1 lie on both sides of the line defined by the points with label +1 (e.g., $N_3$ gives a negative result while $N_1, N_2, N_4$ give positive results), no single straight line can separate the two classes. Therefore, the data is not linearly separable.
+\end{enumerate}
+
+
+
+
+
+
+
+
+\newpage

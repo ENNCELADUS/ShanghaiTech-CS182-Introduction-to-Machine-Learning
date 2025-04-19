@@ -1,0 +1,48 @@
+\item \defpoints{15} [Maximum Likelihood Estimation (MLE)]
+
+Consider real-valued variables $X$ and $Y$, in which $Y$ is generated conditional on $X$ according to
+$$Y = aX + b + \epsilon, \ \text{where} \ \epsilon \sim \mathcal{N}(0, \sigma^2)$$
+Here $\epsilon$ is an independent variable, called a noise term, which is drawn from a Gaussian distribution with mean 0, and variance $\sigma^2$. This is a single variable linear regression model, where $a$ is the only weight parameter and $b$ denotes the intercept. The conditional probability of $Y$ has a distribution $p(Y | X, a, b) \sim \mathcal{N}(aX+b, \sigma^2)$, so it can be written as:
+$$p(Y|X, a,b) = \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{1}{2\sigma^2}(Y - aX -b)^2\right)$$
+
+(a) Assume we have a training dataset of $n$ i.i.d. pairs $(x_i, y_i), i = 1, 2, \ldots, n$, and the likelihood function is defined by $\mathcal{L}(a,b) = \prod\limits_{i=1}^n p(y_i | x_i, a, b)$. Please write the Maximum Likelihood Estimation (MLE) problem for estimating $a$ and $b$. ~\defpoints{5}
+
+(b) Estimate the optimal solution of $a$ and $b$ by solving the MLE problem in (a).~\defpoints{5}
+
+(c) Based on the result in (b), argue that the learned linear model $f(X) = aX + b$, always passes through the point $(\bar{x},\bar{y})$, where $\bar{x} = \dfrac{1}{n}\sum\limits_{i=1}^{n}x_{i}$ and $\bar{y} = \dfrac{1}{n}\sum\limits_{i=1}^{n}y_{i}$ denote the sample means.~\defpoints{5}
+
+\solution
+\begin{enumerate}[(a)]
+    \item The likelihood function is:
+    \[ \mathcal{L}(a,b) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi}\sigma}\exp\left(-\frac{1}{2\sigma^2}(y_i - ax_i -b)^2\right) \]
+    The log-likelihood function is:
+    \begin{align*} \ell(a,b) &= \log \mathcal{L}(a,b) \\ &= \sum_{i=1}^n \left[ \log\left(\frac{1}{\sqrt{2\pi}\sigma}\right) - \frac{1}{2\sigma^2}(y_i - ax_i -b)^2 \right] \\ &= -\frac{n}{2}\log(2\pi\sigma^2) - \frac{1}{2\sigma^2} \sum_{i=1}^n (y_i - ax_i -b)^2 \end{align*}
+    The MLE problem is to find:
+    \[ (\hat{a}, \hat{b}) = \arg\max_{a,b} \ell(a,b) \]
+    This is equivalent to find:
+    \[ (\hat{a}, \hat{b}) = \arg\min_{a,b} \sum_{i=1}^n (y_i - ax_i -b)^2 \]
+
+    \item 
+    \begin{align*} \frac{\partial S}{\partial b} &= \sum_{i=1}^n -2(y_i - ax_i - b) = -2 \left( \sum y_i - a \sum x_i - nb \right) = 0 \\ \implies \sum y_i - a \sum x_i - nb &= 0 \\ \implies n\bar{y} - a n\bar{x} - nb &= 0 \\ \implies \hat{b} &= \bar{y} - \hat{a}\bar{x} \label{eq:b_hat} \tag{1} \end{align*}
+    \begin{align*} \frac{\partial S}{\partial a} &= \sum_{i=1}^n -2x_i(y_i - ax_i - b) = -2 \left( \sum x_i y_i - a \sum x_i^2 - b \sum x_i \right) = 0 \\ \implies \sum x_i y_i - a \sum x_i^2 - b \sum x_i &= 0 \end{align*}
+    Substitute $\hat{b}$ from \eqref{eq:b_hat}:
+    \begin{align*} \sum x_i y_i - \hat{a} \sum x_i^2 - (\bar{y} - \hat{a}\bar{x}) \sum x_i &= 0 \\ \sum x_i y_i - \hat{a} \sum x_i^2 - \bar{y} (n\bar{x}) + \hat{a}\bar{x} (n\bar{x}) &= 0 \\ \sum x_i y_i - n\bar{x}\bar{y} &= \hat{a} (\sum x_i^2 - n\bar{x}^2) \\ \implies \hat{a} &= \frac{\sum x_i y_i - n\bar{x}\bar{y}}{\sum x_i^2 - n\bar{x}^2} = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2} \end{align*}
+    
+
+    \item From the derivation in part (b), the first-order condition $\frac{\partial S}{\partial b} = 0$ directly leads to the equation:
+    \[ \sum_{i=1}^n y_i - \hat{a} \sum_{i=1}^n x_i - n\hat{b} = 0 \]
+    Dividing by $n$:
+    \[ \frac{1}{n}\sum_{i=1}^n y_i - \hat{a} \frac{1}{n}\sum_{i=1}^n x_i - \hat{b} = 0 \]
+    \[ \bar{y} - \hat{a}\bar{x} - \hat{b} = 0 \]
+    \[ \bar{y} = \hat{a}\bar{x} + \hat{b} \]
+    This equation shows that the point $(\bar{x}, \bar{y})$ satisfies the equation $y = \hat{a}x + \hat{b}$. Therefore, the model always passes through the point $(\bar{x},\bar{y})$.
+\end{enumerate}
+
+
+
+
+
+
+
+
+\newpage
