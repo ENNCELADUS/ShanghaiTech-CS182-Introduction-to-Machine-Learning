@@ -1,0 +1,36 @@
+\item \defpoints{15} [Convolutional Neural Networks]
+
+\begin{enumerate}
+    \item Consider a sequential 2D convolution block: the input dimension is 4 $\times$ 64 $\times$ 64 (channel, width, height) and we use \textbf{two} continously Conv2D layer. The first layer is with 4 channels input and 8 channels output, where the kernel size is 3 $\times$ 3 (width, height). And the second layer is with 8 channels input and 16 channels output, where the kernel size is 5 $\times$ 5 (width, height). Set both the layers with stride = 1 and pad = 1. What is the output dimension after each layer? How many parameters do we have in these two layers in total? \defpoints{10} [Hint: Do not forget the bias term.]
+    \item The convolution block is followed by a max pooling layer with $2\times 2$ (width, height) filter and stride
+    = 2. What is the output dimension of the pooling layer? How many parameters do we have in the pooling
+    layer? \defpoints{5}
+\end{enumerate}
+
+[Hint]: You can check the \href{https://pytorch.org/docs/stable/nn.html#convolution-layers}{pytorch document} for details.
+
+\solution
+\begin{enumerate}
+  \item 
+    \begin{align*}
+      H_1 &= \frac{64 + 2\cdot1 - 3}{1} + 1 = 64, &\mathrm{Out}_1 &= 8\times64\times64, &P_1 &= 8\cdot4\cdot3\cdot3 + 8 = 296;\\
+      H_2 &= \frac{64 + 2\cdot1 - 5}{1} + 1 = 62, &\mathrm{Out}_2 &= 16\times62\times62, &P_2 &= 16\cdot8\cdot5\cdot5 + 16 = 3216;\\
+      P_{\rm total} &= 296 + 3216 = 3512.
+    \end{align*}
+  \item 
+    \begin{align*}
+      H_{\rm pool} &= \left\lfloor\frac{62 - 2}{2}\right\rfloor + 1 = 31, 
+      &\mathrm{Out}_{\rm pool} &= 16\times31\times31, 
+      &P_{\rm pool} &= 0.
+    \end{align*}
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\newpage

@@ -1,0 +1,14 @@
+# Data directories and files
+coding/data/
+*.tar.gz
+
+# LaTeX build files
+writing/*.aux
+writing/*.log
+writing/*.out
+writing/*.synctex.gz
+writing/*.fdb_latexmk
+writing/*.fls
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/ 

@@ -1,0 +1,24 @@
+\item \defpoints{5} [Convolution layer implementation details]
+
+Check the \href{https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d}{pytorch document}, point out whether the convolution layer in PyTorch is using cross-correlation or convolution? And why it is defined like this? \defpoints{5}
+
+\solution
+
+PyTorch’s \texttt{Conv2d} uses cross-correlation:
+\[
+    (\mathrm{Conv2d}\,x)(u,v)
+    =\sum_{i,j}x(u+i,v+j)\,w(i,j)+b
+\]
+
+This choice avoids the extra \(180^\circ\) rotation of the kernel, matching the deep-learning convention for efficiency and simplicity.
+
+
+
+
+
+
+
+
+
+
+\newpage
