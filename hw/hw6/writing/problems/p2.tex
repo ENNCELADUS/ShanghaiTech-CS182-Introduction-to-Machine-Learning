@@ -1,0 +1,42 @@
+\item \defpoints{10} [Equivalence of PCA objectives]
+
+Consider a dataset of $n$ observations $\mathbf{X}\in \mathbb{R}^{n \times d}$, and our goal is to project the data onto a subspace having dimensionality $p$, $p<d$. Prove that PCA based on projected variance maximization is equivalent to PCA based on projected error (Euclidean error) minimization.
+
+\solution
+
+Let $\bar{\mathbf{x}} = \frac{1}{n}\sum_{i=1}^n \mathbf{x}_i$, $\mathbf{X} \leftarrow \mathbf{X} - \mathbf{1}_n\bar{\mathbf{x}}^{\top}$, $\mathbf{S} = \frac{1}{n}\mathbf{X}^{\top}\mathbf{X}$, and $\mathbf{U} \in \mathbb{R}^{d \times p}$ with $\mathbf{U}^{\top}\mathbf{U} = \mathbf{I}_p$.
+
+\textbf{Variance maximization:}
+\[
+\max_{\mathbf{U}^{\top}\mathbf{U} = \mathbf{I}_p} \operatorname{tr}(\mathbf{U}^{\top}\mathbf{S}\mathbf{U})
+\]
+
+\textbf{Error minimization:} 
+\[
+\min_{\mathbf{U}^{\top}\mathbf{U} = \mathbf{I}_p} \|\mathbf{X} - \mathbf{X}\mathbf{U}\mathbf{U}^{\top}\|_F^2
+\]
+
+Since $\|\mathbf{A}\|_F^2 = \operatorname{tr}(\mathbf{A}^{\top}\mathbf{A})$:
+\[
+\|\mathbf{X} - \mathbf{X}\mathbf{U}\mathbf{U}^{\top}\|_F^2 = \operatorname{tr}(\mathbf{S}) - \operatorname{tr}(\mathbf{U}^{\top}\mathbf{S}\mathbf{U})
+\]
+
+Since $\operatorname{tr}(\mathbf{S})$ is constant, minimizing the reconstruction error is equivalent to maximizing $\operatorname{tr}(\mathbf{U}^{\top}\mathbf{S}\mathbf{U})$.
+
+Both problems have the same solution: the $p$ eigenvectors of $\mathbf{S}$ corresponding to its largest eigenvalues.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage

@@ -1,0 +1,68 @@
+\item \defpoints{15} [Performing PCA by Hand]
+
+Let's do principal components analysis (PCA)! Consider this sample of six points $X_i \in \mathbb{R}^2$.
+$$\left\{
+\left[\begin{array}{l} 0 \\ 0 \end{array}\right],
+\left[\begin{array}{l} 0 \\ 1 \end{array}\right],
+\left[\begin{array}{l} 1 \\ 0 \end{array}\right],
+\left[\begin{array}{l} 1 \\ 2 \end{array}\right],
+\left[\begin{array}{l} 2 \\ 1 \end{array}\right],
+\left[\begin{array}{l} 2 \\ 2 \end{array}\right]\right\}$$
+
+(a) Compute the mean of the sample points and write the centered design matrix $\dot{X}$. \defpoints{4}
+(Hint: The sample mean is by subtracting the mean from each sample.)
+
+(b) Find all the principal components of this sample. Write them as unit vectors. \defpoints{5}
+(Hint: The principal components of our dataset are the eigenvectors of the matrix $\dot{X}^{\top} \dot{X}=
+$. The characteristic polynomial of this symmetric matrix is $\det\left(\lambda I-\dot{X}^{\top} \dot{X}\right)$.)
+
+(c) Which of those two principal components would be preferred if you use only one? \defpoints{2} \\
+What information does the PCA algorithm use to decide that one principal components is better than another? \defpoints{2} \\
+From an optimization point of view, why do we prefer that one? \defpoints{2}
+
+\solution
+\begin{enumerate}
+    \item[(a)] 
+    \[
+    \mu = \frac{1}{6}\sum_{i=1}^{6}X_i = \begin{pmatrix}1\\1\end{pmatrix}, \qquad
+    \dot{X} = \begin{pmatrix}
+    -1 & -1\\
+    -1 &  0\\
+     0 & -1\\
+     0 &  1\\
+     1 &  0\\
+     1 &  1
+    \end{pmatrix}
+    \]
+
+    \item[(b)]
+    \[
+    \dot{X}^{\top}\dot{X} = \begin{pmatrix}4&2\\2&4\end{pmatrix}, \quad
+    \det(\lambda I - \dot{X}^{\top}\dot{X}) = \lambda^2 - 8\lambda + 12, \quad
+    \lambda_1 = 6, \; \lambda_2 = 2
+    \]
+    
+    \[
+    u_1 = \frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}, \qquad
+    u_2 = \frac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix}
+    \]
+
+    \item[(c)]
+    \[
+    \text{Preferred component: } u_1 \quad (\lambda_1 > \lambda_2)
+    \]
+    
+    PCA uses the eigenvalues (projected variances) $\lambda_i$ to rank components.
+    
+    From an optimization perspective: $u_1 = \arg\max_{\|u\|=1} u^{\top}(\dot{X}^{\top}\dot{X})u$
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+\newpage
