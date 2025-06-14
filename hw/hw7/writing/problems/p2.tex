@@ -1,0 +1,98 @@
+\item \defpoints{15} [Performing K-Means by Hand]
+
+Let's do $k$-means! To initialize the centroids, we use the $k$-means++ algorithm. And then use Euclidean distance to cluster the 8 data points into $k=3$ clusters. The coordinates of the data points are:
+\begin{align*}
+    x^{(1)} & = (2,8),  \ x^{(2)} = (2,5), \ x^{(3)} = (1,2), \ x^{(4)} = (5,8), \\
+    x^{(5)} & = (7,3),  \ x^{(6)} = (6,4), \ x^{(7)} = (8,4), \ x^{(8)} = (4,7).
+\end{align*}
+Suppose that initially the first cluster centers is $x^{(1)}$. \\
+{\color{blue} To ensure consistent results, please use random numbers in the order shown in the table below. When selecting a center, arrange it in ascending order of sequence number. For example, when the normalized weights of $5$ nodes are $0.2$, $0.1$, $0.3$, $0.3$, and $0.1$, if the random number is $0.3$, the selected node is the third one. Note that you don't necessarily need to use all of them.}
+\begin{table*}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+    \hline
+    0.6 & 0.2 & 0.5 & 0.9 & 0.3 \\
+    \hline
+    \end{tabular}
+\end{table*}
+
+\begin{itemize}
+\item[(a)] Perform the $k$-means++ algorithm to initialize other centers and report the coordinates of the resulting centroids. ~\defpoints{5}
+\item[(b)] Calculate the loss function
+$$Q(r,c) = \dfrac{1}{n} \sum_{i=1}^n \sum_{j=1}^K r_{ij}\left\|x^{(i)} - c_j\right\|_2^2$$
+where $r_{ij} = 1$ if $x^{(i)}$ belongs to the $j$-th cluster and 0 otherwise. ~\defpoints{5}
+\item[(c)] How many more iterations after initialization are needed to converge? ~\defpoints{3} Calculate the loss after it converged. ~\defpoints{2}
+\end{itemize}
+
+\solution
+
+\begin{enumerate}
+    \item 
+          \[
+              c_1 = x^{(1)}=(2,8)
+          \]
+          \[
+              D_i^{(1)}=\|x^{(i)}-c_1\|_2^2
+              \quad\Rightarrow\quad
+              \bigl(D_i^{(1)}\bigr)_{i=1}^8
+              =(0,9,37,9,50,32,52,5),
+          \]
+          \[
+              \Pr(x^{(i)}\;\hbox{chosen})=\frac{D_i^{(1)}}{\sum_{j}D_j^{(1)}}.
+          \]
+          The first random number $0.6$ selects
+          \[
+              c_2 = x^{(6)}=(6,4).
+          \]
+          Re-compute distances to the \emph{nearest} centre $\{c_1,c_2\}$,
+          draw the second random number $0.2$:
+          \[
+              c_3 = x^{(3)}=(1,2).
+          \]
+          Hence
+          \[
+              C^{(0)}=\bigl\{(2,8),\,(6,4),\,(1,2)\bigr\}.
+          \]
+
+    \item 
+          Clusters with $C^{(0)}$ are  
+          $\mathcal{A}=\{1,2,4,8\},\;
+            \mathcal{B}=\{5,6,7\},\;
+            \mathcal{C}=\{3\}$, giving
+          \[
+              Q^{(0)}
+              =\frac{1}{8}\bigl(0+9+0+9+2+0+4+5\bigr)
+              =\frac{29}{8}=3.625.
+          \]
+
+    \item 
+          One Lloyd step yields new centroids
+          \[
+              c_{\mathcal A}=(3.25,7),\quad
+              c_{\mathcal B}=\Bigl(7,\frac{11}{3}\Bigr),\quad
+              c_{\mathcal C}=(1,2),
+          \]
+          with the same point assignments; hence the algorithm converges in 1 further iteration.
+
+          Final loss
+          \[
+              Q^{\star}=\frac{1}{8}\Bigl(
+                  \underbrace{\tfrac{41}{16}+\tfrac{89}{16}+\tfrac{65}{16}+\tfrac{9}{16}}_{\mathcal A}
+                  +\underbrace{\tfrac{4}{9}+\tfrac{10}{9}+\tfrac{10}{9}}_{\mathcal B}
+                  +0\Bigr)
+              =\frac{185}{96}\approx1.927.
+          \]
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+\newpage
