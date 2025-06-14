@@ -3,6 +3,8 @@
 
 # Large files
 hw/hw2/hw2_coding/datasets/cifar-10-python.tar.gz
+*.gz
+*-ubyte
 
 # Python cache files
 __pycache__/
