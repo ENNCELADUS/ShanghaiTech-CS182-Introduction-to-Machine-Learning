@@ -27,9 +27,10 @@ The course covers both **theoretical concepts** and **practical applications** i
 
 ## 📂 Repository Structure  
 ```plaintext
-📁 notes/                # Lecture notes and summaries
-📁 assignments/          # Homework assignments and solutions
-📁 projects/             # Course projects (including supervised/unsupervised learning tasks)
-📁 python_tutorials/     # Python-based implementations and practice sessions
+📁 slides/               # Lecture slides
+📁 recitation/           # Recitation materials
+📁 hw/                   # Homework assignments
+📁 hw-solution/          # Homework solutions
 📁 exams/                # Sample exams and solutions
-📁 utils/                # Helper functions for ML algorithms
+📁 final-project/        # CS182 Final Project: Improving PPI Prediction with ESMC-derived Features
+```

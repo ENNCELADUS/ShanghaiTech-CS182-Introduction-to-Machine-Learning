@@ -33,8 +33,22 @@ Thumbs.db
 
 # Build files
 *.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
 *.log
+*.out
 *.synctex.gz
+
+# Do not track PDFs or large model checkpoints
+*.pdf
+*.pth
+*.h5
+*.safetensors
+*.bin
+*.onnx
+*.pkl
 
 # Erroneous command files
 e -i*
